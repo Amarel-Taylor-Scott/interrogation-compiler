@@ -1,0 +1,131 @@
+{
+  "dimensions": [
+    {
+      "key": "security",
+      "title": "Security",
+      "group": "security",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.3,
+      "tags": [
+        "security"
+      ],
+      "templates": [
+        {
+          "text": "What {SECRISK} risk does this {THING} expose?",
+          "weight": 1.3
+        },
+        {
+          "text": "Can this {THING} be {exploited|abused|bypassed} by a malicious actor?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} {leak secrets|trust unvalidated input|grant overly-broad permissions}?",
+          "weight": 1.0
+        },
+        {
+          "text": "How would a {penetration tester|attacker} approach this {THING} first?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is the {authentication|authorization|input validation} around this {THING} sufficient?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the blast radius if this {THING} is compromised?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "compliance",
+      "title": "Privacy & compliance",
+      "group": "security",
+      "applies_to": [
+        "db_field",
+        "db_record",
+        "table",
+        "schema",
+        "query",
+        "api_route",
+        "service",
+        "component"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "compliance",
+        "privacy"
+      ],
+      "templates": [
+        {
+          "text": "Does this {THING} meet {REG} requirements?",
+          "weight": 1.1
+        },
+        {
+          "text": "Does this {THING} handle {PII|PHI|payment data|biometrics} in a way that would survive scrutiny?",
+          "weight": 1.0
+        },
+        {
+          "text": "What {data-retention|consent|residency|right-to-erasure} obligation applies to this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "supply_chain",
+      "title": "Supply chain",
+      "group": "security",
+      "applies_to": [
+        "dependency",
+        "import"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "supply-chain",
+        "security"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING}'s {provenance|build|signature} verifiable?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could this {THING} be a vector for a {typosquat|dependency-confusion|compromised-maintainer} attack?",
+          "weight": 1.0
+        },
+        {
+          "text": "Do we pin and verify this {THING}, or trust-on-first-use?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "licensing",
+      "title": "Licensing & legal",
+      "group": "security",
+      "applies_to": [
+        "dependency",
+        "import",
+        "file",
+        "module",
+        "config",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "legal"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING}'s license {compatible|permissive|copyleft} with how we ship it?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does using this {THING} create an {attribution|disclosure|patent} obligation we're not meeting?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

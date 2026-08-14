@@ -1,0 +1,10 @@
+throughput
+tail latency
+memory footprint
+network round-trips
+CPU cycles
+cache locality
+I/O
+startup/cold-start time
+GPU utilization
+energy per request

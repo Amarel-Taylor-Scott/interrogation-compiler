@@ -1,0 +1,16 @@
+functional
+object-oriented
+data-oriented
+actor-model
+reactive
+declarative
+logic/constraint
+dataflow
+event-sourcing
+immutable-by-default
+capability-based
+structured-concurrency
+zero-copy
+schema-first
+type-driven
+design-by-contract

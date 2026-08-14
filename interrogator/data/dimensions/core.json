@@ -1,0 +1,286 @@
+{
+  "dimensions": [
+    {
+      "key": "quality",
+      "title": "Quality & fitness",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.4,
+      "tags": [
+        "core"
+      ],
+      "templates": [
+        {
+          "text": "Is this the {best|optimal|most appropriate|cleanest|most idiomatic} way to {implement|build|design|structure} this {THING}?",
+          "weight": 1.4
+        },
+        {
+          "text": "Is this {THING} {over-engineered|under-engineered|unnecessarily complex|too clever|too simplistic} for what it does?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {robust|resilient|reliable} enough for production?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {readable|maintainable|self-explanatory} to someone seeing it for the first time?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} follow the {conventions|idioms|best practices} of its language and ecosystem?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {production|enterprise|mission-critical}-ready, or a prototype that leaked into the codebase?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the single weakest aspect of this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "alternatives",
+      "title": "Alternative approaches",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.2,
+      "tags": [
+        "core"
+      ],
+      "templates": [
+        {
+          "text": "What {alternative|competing|non-traditional|novel} approaches exist for this {THING}?",
+          "weight": 1.3
+        },
+        {
+          "text": "How else could this {THING} be {designed|implemented|structured|modeled|represented}?",
+          "weight": 1.0
+        },
+        {
+          "text": "What are the {top 3|leading|most respected} alternative implementations of this, and how do they differ?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could this {THING} be {decomposed|composed|abstracted} differently to better effect?",
+          "weight": 1.0
+        },
+        {
+          "text": "If you started from scratch today, would you build this {THING} the same way?",
+          "weight": 1.0
+        },
+        {
+          "text": "What would the opposite design decision look like here, and when would it win?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "comparative",
+      "title": "Comparative benchmarking",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "compare"
+      ],
+      "templates": [
+        {
+          "text": "How does this {THING} compare to the {best open-source|best commercial|state-of-the-art} equivalent?",
+          "weight": 1.0
+        },
+        {
+          "text": "If we benchmarked this {THING} against the top alternatives, where would it rank and why?",
+          "weight": 1.0
+        },
+        {
+          "text": "What does the leading alternative to this {THING} get right that we don't?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "elimination",
+      "title": "Elimination",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.1,
+      "tags": [
+        "simplify"
+      ],
+      "templates": [
+        {
+          "text": "Can this {THING} be {deleted|removed|eliminated|absorbed by another object|merged away} entirely?",
+          "weight": 1.2
+        },
+        {
+          "text": "Does this {THING} need to exist at all, or is it solving a problem we no longer have?",
+          "weight": 1.0
+        },
+        {
+          "text": "What would we lose if this {THING} simply vanished?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} duplicate functionality that already lives elsewhere?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "constraints",
+      "title": "Hidden constraints",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "constraints"
+      ],
+      "templates": [
+        {
+          "text": "What {assumptions|invariants|preconditions} does this {THING} rely on but never state?",
+          "weight": 1.0
+        },
+        {
+          "text": "What {implicit dependency|undocumented behavior|hidden coupling} does this {THING} carry?",
+          "weight": 1.0
+        },
+        {
+          "text": "Which of this {THING}'s constraints are {real|artificial|historical} and could be relaxed?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "philosophical",
+      "title": "First principles",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "philosophy"
+      ],
+      "templates": [
+        {
+          "text": "Why does this {THING} exist — what problem is it really solving?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} solving the {right|wrong} problem?",
+          "weight": 1.0
+        },
+        {
+          "text": "If the underlying requirement changed, would this {THING} still make sense?",
+          "weight": 1.0
+        },
+        {
+          "text": "What would {EXPERT} most disagree with about this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "meta",
+      "title": "Meta — question the questions",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "meta"
+      ],
+      "templates": [
+        {
+          "text": "What important question about this {THING} has *not* been asked yet?",
+          "weight": 1.0
+        },
+        {
+          "text": "What assumption underlies the way we're interrogating this {THING}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Which dimension of this {THING} remains completely unexplored?",
+          "weight": 1.0
+        },
+        {
+          "text": "What competing paradigm would reframe this {THING} entirely?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "complexity",
+      "title": "Complexity budget",
+      "group": "core",
+      "applies_to": [
+        "function",
+        "method",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "complexity",
+        "simplify"
+      ],
+      "templates": [
+        {
+          "text": "Is the {cyclomatic|cognitive|structural} complexity of this {THING} justified by its job?",
+          "weight": 1.0
+        },
+        {
+          "text": "How many {branches|states|special cases} does this {THING} have, and can they be collapsed?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the simplest thing that could possibly work in place of this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "redesign",
+      "title": "Fundamental redesign",
+      "group": "core",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "redesign",
+        "meta"
+      ],
+      "templates": [
+        {
+          "text": "If you could rebuild this {THING} from first principles with no backwards-compat, what would it become?",
+          "weight": 1.0
+        },
+        {
+          "text": "What would a {10x simpler|10x faster|10x cheaper} version of this {THING} look like?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the boldest defensible redesign of this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

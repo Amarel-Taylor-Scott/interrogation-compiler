@@ -1,0 +1,32 @@
+Google
+Meta
+Amazon
+Netflix
+Stripe
+Uber
+Cloudflare
+Apple
+Microsoft
+OpenAI
+Anthropic
+NVIDIA
+Databricks
+Snowflake
+Shopify
+Airbnb
+Datadog
+Palantir
+SpaceX
+NASA
+Bloomberg
+Jane Street
+Two Sigma
+Citadel
+Figma
+Vercel
+Supabase
+MongoDB
+Confluent
+HashiCorp
+Roblox
+Discord

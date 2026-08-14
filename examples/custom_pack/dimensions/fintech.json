@@ -1,0 +1,34 @@
+{
+  "dimensions": [
+    {
+      "key": "money_safety",
+      "title": "Money handling safety",
+      "group": "fintech",
+      "applies_to": ["function", "method", "db_field", "api_route", "query"],
+      "weight": 1.5,
+      "tags": ["fintech", "correctness", "domain"],
+      "templates": [
+        {"text": "Does this {THING} risk {MONEYRISK}, and how is that prevented?", "weight": 1.5},
+        {"text": "Are monetary amounts in this {THING} represented as {integer cents|a decimal type|a money type} rather than floats?"},
+        {"text": "Is this {THING} idempotent under retries so a payment is never {double-charged|lost}?"},
+        {"text": "How does this {THING} handle {currency conversion|rounding|negative amounts|partial refunds}?"},
+        {"text": "What audit trail does this {THING} leave for {reconciliation|dispute resolution|{REG} compliance}?"},
+        {"text": "At {SCALE}, where does this {THING}'s money math first lose precision or consistency?"}
+      ]
+    },
+    {
+      "key": "settlement",
+      "title": "Settlement & ledgering",
+      "group": "fintech",
+      "applies_to": ["function", "method", "service", "table", "db_field", "pipeline"],
+      "weight": 1.2,
+      "tags": ["fintech", "data", "domain"],
+      "templates": [
+        {"text": "Is this {THING} a {single-entry|double-entry} ledger, and is that the right choice?"},
+        {"text": "Can this {THING}'s balances be reconstructed from an immutable event log?"},
+        {"text": "What happens to this {THING} if a {settlement|payout|chargeback} arrives out of order?"},
+        {"text": "Does this {THING} hold money in a {consistent|eventually-consistent} store, and is that acceptable for funds?"}
+      ]
+    }
+  ]
+}

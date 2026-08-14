@@ -1,0 +1,154 @@
+{
+  "dimensions": [
+    {
+      "key": "testing",
+      "title": "Testing",
+      "group": "reliability",
+      "applies_to": [
+        "function",
+        "method",
+        "api_route",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package"
+      ],
+      "weight": 1.1,
+      "tags": [
+        "testing"
+      ],
+      "templates": [
+        {
+          "text": "What {TESTKIND} tests should exist for this {THING} but don't?",
+          "weight": 1.2
+        },
+        {
+          "text": "What {edge cases|boundary conditions|failure inputs} of this {THING} are untested?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {deterministic|isolatable|mockable} enough to test well?",
+          "weight": 1.0
+        },
+        {
+          "text": "Would {fuzzing|property-based testing|mutation testing} find bugs in this {THING}?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the one test that, if it existed, would have caught the last bug in this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "failure",
+      "title": "Failure modes",
+      "group": "reliability",
+      "applies_to": [
+        "function",
+        "method",
+        "api_route",
+        "service",
+        "component",
+        "pipeline"
+      ],
+      "weight": 1.1,
+      "tags": [
+        "reliability"
+      ],
+      "templates": [
+        {
+          "text": "What happens when this {THING} {fails|times out|returns garbage|is called twice}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} have correct {retry|fallback|circuit-breaking|back-pressure} behavior?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {idempotent|safe to retry|safe to partially complete}?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the worst-case failure of this {THING}, and who notices first?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "observability",
+      "title": "Observability",
+      "group": "reliability",
+      "applies_to": [
+        "api_route",
+        "service",
+        "component",
+        "function",
+        "method",
+        "pipeline"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "observability"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} {sufficiently logged|traced|instrumented with metrics}?",
+          "weight": 1.0
+        },
+        {
+          "text": "When this {THING} misbehaves in production, can we diagnose it in minutes from telemetry alone?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the one {metric|log line|trace span} this {THING} is missing?",
+          "weight": 1.0
+        },
+        {
+          "text": "Are there {alerts|SLOs} that would catch this {THING} degrading before users do?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "correctness",
+      "title": "Correctness",
+      "group": "reliability",
+      "applies_to": [
+        "function",
+        "method",
+        "api_route",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package",
+        "query"
+      ],
+      "weight": 1.2,
+      "tags": [
+        "correctness",
+        "core"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} {provably|demonstrably|obviously} correct, or just untested-and-fine-so-far?",
+          "weight": 1.0
+        },
+        {
+          "text": "What input makes this {THING} produce a {wrong|surprising} result?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} handle {null|empty|negative|overflow|unicode|timezone} cases correctly?",
+          "weight": 1.0
+        },
+        {
+          "text": "What invariant should always hold for this {THING}, and is it enforced?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

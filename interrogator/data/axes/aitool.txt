@@ -1,0 +1,16 @@
+an LLM
+an autonomous agent
+a multi-agent system
+RAG
+embeddings + vector search
+a fine-tuned small model
+synthetic data generation
+a code-gen model
+semantic caching
+an LLM judge
+local on-device inference
+speculative decoding
+a learned index
+reinforcement learning
+a diffusion model
+a knowledge graph

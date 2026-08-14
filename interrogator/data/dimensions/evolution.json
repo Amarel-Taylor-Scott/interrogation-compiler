@@ -1,0 +1,149 @@
+{
+  "dimensions": [
+    {
+      "key": "history",
+      "title": "Historical evolution",
+      "group": "evolution",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "temporal"
+      ],
+      "templates": [
+        {
+          "text": "How was this {THING} typically solved {10|20} years ago versus today?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {pattern|approach|technique} {becoming obsolete|gaining adoption|being replaced} right now?",
+          "weight": 1.0
+        },
+        {
+          "text": "What {legacy|older} systems solve this differently, and what did they learn the hard way?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} a {historical artifact|cargo-cult holdover} that survives only by inertia?",
+          "weight": 1.0
+        },
+        {
+          "text": "What recent shift in {hardware|tooling|theory} makes the old way of doing this {THING} questionable?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "versioning",
+      "title": "Versions & forks",
+      "group": "evolution",
+      "applies_to": [
+        "dependency",
+        "import",
+        "file",
+        "module",
+        "config",
+        "package",
+        "service"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "versioning"
+      ],
+      "templates": [
+        {
+          "text": "Why this {version|release|fork} of this {THING} and not a {newer|older more stable} one?",
+          "weight": 1.0
+        },
+        {
+          "text": "What {forks|variants|branches} of this {THING} exist, and which one is actually best here?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {pinned|floating|drifting} in a way that will hurt later?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "mutation",
+      "title": "Deliberate mutation",
+      "group": "evolution",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "mutation"
+      ],
+      "templates": [
+        {
+          "text": "If we {MUTATION} for this {THING}, what improves and what breaks?",
+          "weight": 1.1
+        },
+        {
+          "text": "Generate three deliberate mutations of this {THING} and predict the trade-offs of each.",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the most aggressive change to this {THING} that could still be an improvement?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "extreme",
+      "title": "Extreme conditions",
+      "group": "evolution",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "extreme"
+      ],
+      "templates": [
+        {
+          "text": "How would this {THING} have to change to handle {SCALE}?",
+          "weight": 1.1
+        },
+        {
+          "text": "Stress-test the design: at {SCALE}, where does this {THING} break first?",
+          "weight": 1.0
+        },
+        {
+          "text": "What single assumption in this {THING} does {SCALE} invalidate?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "future",
+      "title": "Future-proofing",
+      "group": "evolution",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "temporal",
+        "future"
+      ],
+      "templates": [
+        {
+          "text": "How does {FUTURE} change whether this {THING} is the right approach?",
+          "weight": 1.1
+        },
+        {
+          "text": "Will this {THING} look obsolete in {3|5|10} years, and why?",
+          "weight": 1.0
+        },
+        {
+          "text": "What emerging technology should this {THING} be designed to adopt later?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

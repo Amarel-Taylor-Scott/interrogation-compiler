@@ -1,0 +1,48 @@
+target: /home/username/code_projects/repos/interrogation-compiler/examples/sample_target
+objects extracted: 17  (string:4, method:3, function:3, dependency:2, constant:2, module:1, class:1, api_route:1)
+theoretical interrogation space (with axes): 12,061
+
+a reproducible sample (seed=0), substantial objects only:
+
+  [class] Cart  ·  cost
+      Is this class paying for compute it doesn't need?
+  [class] Cart  ·  company
+      Which company is the gold standard for this kind of class, and what do they do that we don't?
+  [class] Cart  ·  quality
+      Is this enterprise-ready, or a prototype that leaked into the codebase?
+  [method] Cart.__init__  ·  security
+      Does this method grant overly-broad permissions?
+  [method] Cart.__init__  ·  observability
+      Is this method instrumented with metrics?
+  [method] Cart.__init__  ·  object_graph
+      Is the coupling here essential, and can it be reduced to an interface?
+  [method] Cart.add  ·  concurrency
+      Could this method starve under contention?
+  [method] Cart.add  ·  security
+      Is the input validation around this method sufficient?
+  [method] Cart.add  ·  ethics
+      Could this method be misused in ways we haven't considered?
+  [method] Cart.subtotal_cents  ·  quality
+      Is this the most idiomatic way to implement this method?
+  [method] Cart.subtotal_cents  ·  alternatives
+      If you started from scratch today, would you build this method the same way?
+  [method] Cart.subtotal_cents  ·  security
+      Does this method trust unvalidated input?
+  [function] total_with_tax  ·  failure
+      What happens when this function fails?
+  [function] total_with_tax  ·  sustainability
+      What is the energy cost of this function, and is it proportionate?
+  [function] total_with_tax  ·  performance
+      Can this function be optimized for throughput without hurting readability?
+  [function] load_catalog  ·  redesign
+      What is the boldest defensible redesign of this function?
+  [function] load_catalog  ·  company
+      Which company is the gold standard for this kind of function, and what do they do that we don't?
+  [function] load_catalog  ·  future
+      Will this function look obsolete in 3 years, and why?
+  [function] create_order  ·  correctness
+      Is this function provably correct, or just untested-and-fine-so-far?
+  [function] create_order  ·  sustainability
+      What is the energy cost of this function, and is it proportionate?
+  [function] create_order  ·  refactoring
+      What is the smallest change that would most improve this function?

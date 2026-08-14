@@ -1,0 +1,138 @@
+{
+  "dimensions": [
+    {
+      "key": "maintainability",
+      "title": "Maintainability",
+      "group": "clarity",
+      "applies_to": [
+        "function",
+        "method",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "maintainability"
+      ],
+      "templates": [
+        {
+          "text": "Could a {junior engineer|new hire} understand and safely change this {THING} unaided?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} accumulating {technical debt|hidden coupling|special cases}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {hard to test|hard to reason about|hard to delete}?",
+          "weight": 1.0
+        },
+        {
+          "text": "What documentation or comment would most reduce the risk of changing this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "naming",
+      "title": "Naming & clarity",
+      "group": "clarity",
+      "applies_to": [
+        "function",
+        "method",
+        "class",
+        "variable",
+        "constant",
+        "string",
+        "db_field",
+        "component",
+        "service",
+        "type"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "naming"
+      ],
+      "templates": [
+        {
+          "text": "Does the name of this {THING} accurately describe what it {does|is|returns}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Would a different name make this {THING} {clearer|harder to misuse|more searchable}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING}'s name leak {implementation detail|the wrong mental model}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "docs",
+      "title": "Documentation",
+      "group": "clarity",
+      "applies_to": [
+        "function",
+        "method",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package",
+        "file",
+        "config"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "docs"
+      ],
+      "templates": [
+        {
+          "text": "What about this {THING} is {surprising|non-obvious} and therefore needs a comment?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is the documentation for this {THING} {accurate|in sync with the code|actually read}?",
+          "weight": 1.0
+        },
+        {
+          "text": "What question will the next reader of this {THING} have that the code doesn't answer?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "strings",
+      "title": "Strings & literals",
+      "group": "clarity",
+      "applies_to": [
+        "string",
+        "constant",
+        "prompt",
+        "regex"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "strings"
+      ],
+      "templates": [
+        {
+          "text": "Should this {THING} be {extracted to config|a named constant|localized|templated} instead of inline?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} encode a {magic value|assumption|secret|URL} that will rot?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {validated|escaped|sanitized} everywhere it's used?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

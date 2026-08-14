@@ -1,0 +1,12 @@
+10 billion users
+1 million requests per second
+sub-millisecond p99
+a 10 MB memory budget
+a single satellite with intermittent uplink
+fully offline operation
+1000x current data volume
+a regulated air-gapped network
+1 cent per million operations
+100,000 concurrent tenants
+a 32-bit microcontroller
+global multi-region strong consistency

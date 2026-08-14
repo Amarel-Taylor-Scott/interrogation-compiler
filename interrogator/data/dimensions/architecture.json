@@ -1,0 +1,187 @@
+{
+  "dimensions": [
+    {
+      "key": "architecture",
+      "title": "Architecture",
+      "group": "architecture",
+      "applies_to": [
+        "function",
+        "method",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package",
+        "api_route"
+      ],
+      "weight": 1.1,
+      "tags": [
+        "design"
+      ],
+      "templates": [
+        {
+          "text": "Would a {ARCH} architecture improve this {THING}, and at what cost?",
+          "weight": 1.2
+        },
+        {
+          "text": "Is this {THING} {too tightly coupled|insufficiently cohesive|leaking abstractions} across boundaries?",
+          "weight": 1.0
+        },
+        {
+          "text": "Should this {THING} be {split apart|merged|extracted into a service|inlined}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Where is the {seam|boundary|interface} here, and is it in the right place?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING}'s structure match the way it actually changes over time?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "api",
+      "title": "API & interface design",
+      "group": "architecture",
+      "applies_to": [
+        "api_route",
+        "service",
+        "component",
+        "function",
+        "method"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "api",
+        "design"
+      ],
+      "templates": [
+        {
+          "text": "Should this {THING} use {APISTYLE} instead of its current shape?",
+          "weight": 1.1
+        },
+        {
+          "text": "Is this {THING}'s {contract|signature|surface} {minimal|consistent|hard to misuse}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is {pagination|rate limiting|versioning|idempotency} handled correctly for this {THING}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could this {THING} be called incorrectly, and does the type system stop that?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} make the easy thing easy and the dangerous thing hard?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "refactoring",
+      "title": "Refactoring moves",
+      "group": "architecture",
+      "applies_to": [
+        "function",
+        "method",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "refactor"
+      ],
+      "templates": [
+        {
+          "text": "Can this {THING} be {refactored|modularized|decomposed|simplified|inlined}?",
+          "weight": 1.1
+        },
+        {
+          "text": "Is there {duplication|near-duplication} this {THING} shares with elsewhere that should be unified?",
+          "weight": 1.0
+        },
+        {
+          "text": "Should {composition replace inheritance|inheritance replace duplication|a strategy replace this conditional} here?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the smallest change that would most improve this {THING}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "compatibility",
+      "title": "Compatibility & portability",
+      "group": "architecture",
+      "applies_to": [
+        "api_route",
+        "service",
+        "component",
+        "function",
+        "method",
+        "class",
+        "module",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "compat"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} {backwards-compatible|forwards-compatible} with the clients that depend on it?",
+          "weight": 1.0
+        },
+        {
+          "text": "Can this {THING} run on {older runtimes|mobile|embedded|the edge|a different OS} unchanged?",
+          "weight": 1.0
+        },
+        {
+          "text": "What implicit assumption about its environment would break this {THING} if ported?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "object_graph",
+      "title": "Relationships",
+      "group": "architecture",
+      "applies_to": [
+        "relationship",
+        "function",
+        "method",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package",
+        "api_route"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "graph"
+      ],
+      "templates": [
+        {
+          "text": "Why are these two objects {connected|coupled|dependent}, and should they be?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could the {dependency direction|data flow|ownership} between these be reversed?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is the coupling here {essential|accidental}, and can it be reduced to an interface?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "dimensions": [
+    {
+      "key": "industry",
+      "title": "Industry lens",
+      "group": "context",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "context"
+      ],
+      "templates": [
+        {
+          "text": "How would the {INDUSTRY} industry {design|build|harden|regulate} this {THING} differently?",
+          "weight": 1.2
+        },
+        {
+          "text": "What constraints would {INDUSTRY} impose on this {THING} that this codebase ignores?",
+          "weight": 1.0
+        },
+        {
+          "text": "Which industry has the {strictest|most mature} version of this problem, and what can we borrow from it?",
+          "weight": 1.0
+        },
+        {
+          "text": "Would this {THING} survive a {INDUSTRY} audit?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "company",
+      "title": "Company lens",
+      "group": "context",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "context"
+      ],
+      "templates": [
+        {
+          "text": "How would {COMPANY} design this {THING} at their scale?",
+          "weight": 1.0
+        },
+        {
+          "text": "What would {COMPANY}'s engineering culture flag as wrong with this {THING}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Which company is the gold standard for this kind of {THING}, and what do they do that we don't?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "language",
+      "title": "Language choice",
+      "group": "context",
+      "applies_to": [
+        "function",
+        "method",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "language"
+      ],
+      "templates": [
+        {
+          "text": "Would implementing this {THING} in {LANG} improve {performance|safety|expressiveness|maintainability}?",
+          "weight": 1.1
+        },
+        {
+          "text": "Does the current language fight against what this {THING} is trying to do?",
+          "weight": 1.0
+        },
+        {
+          "text": "What language feature, if used here, would make this {THING} {safer|shorter|clearer}?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "ai_native",
+      "title": "AI-native rethink",
+      "group": "context",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.1,
+      "tags": [
+        "ai"
+      ],
+      "templates": [
+        {
+          "text": "Could {AITOOL} {replace|augment|simplify} this {THING}?",
+          "weight": 1.2
+        },
+        {
+          "text": "If you redesigned this {THING} assuming cheap, fast inference, what would change?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} doing by hand something {AITOOL} now does better?",
+          "weight": 1.0
+        },
+        {
+          "text": "Conversely: is this {THING} using {AITOOL} where deterministic code would be cheaper and more reliable?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "i18n_a11y",
+      "title": "i18n & accessibility",
+      "group": "context",
+      "applies_to": [
+        "component",
+        "string",
+        "api_route",
+        "service"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "i18n",
+        "a11y",
+        "ux"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} {localizable|translatable|locale-aware} or does it hard-code assumptions?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} meet {accessibility|WCAG|keyboard-navigation} expectations?",
+          "weight": 1.0
+        },
+        {
+          "text": "What user with {a disability|a different locale|a slow device} does this {THING} fail?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "ethics",
+      "title": "Ethics & impact",
+      "group": "context",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "ethics"
+      ],
+      "templates": [
+        {
+          "text": "Could this {THING} {cause harm|encode bias|be misused} in ways we haven't considered?",
+          "weight": 1.0
+        },
+        {
+          "text": "Whose interests does this {THING} serve, and whose does it overlook?",
+          "weight": 1.0
+        },
+        {
+          "text": "Would we be comfortable if this {THING}'s behavior were on the front page?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "dx_ux",
+      "title": "Developer & user experience",
+      "group": "context",
+      "applies_to": [
+        "api_route",
+        "service",
+        "component",
+        "function"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "dx",
+        "ux"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} a {pleasure|chore|trap} to use for the next developer?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the most common mistake someone will make with this {THING}, and can the design prevent it?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} fail {loudly and early|silently and late}?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

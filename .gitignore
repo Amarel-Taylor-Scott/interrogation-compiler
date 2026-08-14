@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+*.jsonl
+*.report.md
+*.sqlite
+build/
+dist/
+
+# …but keep the committed example outputs
+!examples/sample_outputs/*.jsonl

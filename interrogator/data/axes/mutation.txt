@@ -1,0 +1,16 @@
+swap the algorithm
+swap the data store
+swap the framework
+remove a dependency
+rewrite it in another language
+change the wire protocol
+change the architecture
+invert the dependency direction
+replace inheritance with composition
+make it data-driven
+make it async
+make it streaming
+make it idempotent
+shard it
+cache it
+precompute it

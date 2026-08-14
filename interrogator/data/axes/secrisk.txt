@@ -1,0 +1,14 @@
+injection
+broken authentication
+broken authorization
+secret leakage
+insecure deserialization
+SSRF
+path traversal
+privilege escalation
+insufficient input validation
+supply-chain compromise
+race-condition exploitation
+denial of service
+data exfiltration
+replay attacks

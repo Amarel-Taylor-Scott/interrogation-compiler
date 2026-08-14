@@ -1,0 +1,50 @@
+{
+  "dimensions": [
+    {
+      "key": "data",
+      "title": "Data modeling",
+      "group": "data",
+      "applies_to": [
+        "db_field",
+        "db_record",
+        "table",
+        "schema",
+        "query"
+      ],
+      "weight": 1.2,
+      "tags": [
+        "data"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} {necessary|redundant|derivable|duplicated|computable on the fly}?",
+          "weight": 1.3
+        },
+        {
+          "text": "Should this {THING} be {normalized|denormalized} given how it's read and written?",
+          "weight": 1.0
+        },
+        {
+          "text": "Can this {THING} be {compressed|encoded more tightly|partitioned|indexed differently}?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the source of truth for this {THING}, and is it consistent?",
+          "weight": 1.0
+        },
+        {
+          "text": "What happens to this {THING} under concurrent writes?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {over-indexed|under-indexed} for its query patterns?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could this {THING} be modeled as an {event|append-only log} instead of mutable state?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

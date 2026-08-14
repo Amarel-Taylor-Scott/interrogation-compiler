@@ -1,0 +1,10 @@
+cloud spend
+compute cost
+memory cost
+storage cost
+egress/bandwidth cost
+licensing cost
+operational/on-call load
+developer time
+third-party API cost
+carbon footprint

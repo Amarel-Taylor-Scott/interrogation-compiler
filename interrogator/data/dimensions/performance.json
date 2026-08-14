@@ -1,0 +1,142 @@
+{
+  "dimensions": [
+    {
+      "key": "performance",
+      "title": "Performance",
+      "group": "performance",
+      "applies_to": [
+        "function",
+        "method",
+        "api_route",
+        "query",
+        "pipeline",
+        "component"
+      ],
+      "weight": 1.1,
+      "tags": [
+        "perf"
+      ],
+      "templates": [
+        {
+          "text": "Can this {THING} be optimized for {PERF} without hurting readability?",
+          "weight": 1.2
+        },
+        {
+          "text": "What is the {algorithmic complexity|hot path|bottleneck} of this {THING}, and is it justified?",
+          "weight": 1.0
+        },
+        {
+          "text": "Can this {THING} be {parallelized|batched|cached|precomputed|made lazy|made streaming}?",
+          "weight": 1.0
+        },
+        {
+          "text": "How many {network round-trips|allocations|syscalls} does this {THING} make, and how many are avoidable?",
+          "weight": 1.0
+        },
+        {
+          "text": "Would profiling this {THING} under realistic load surprise us?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "concurrency",
+      "title": "Concurrency",
+      "group": "performance",
+      "applies_to": [
+        "function",
+        "method",
+        "api_route",
+        "class",
+        "module",
+        "component",
+        "service",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "concurrency"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} {thread-safe|reentrant|free of data races}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could this {THING} {deadlock|livelock|starve} under contention?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is the {async|await|locking|transaction} handling in this {THING} correct?",
+          "weight": 1.0
+        },
+        {
+          "text": "What ordering or atomicity does this {THING} assume but not enforce?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "cost",
+      "title": "Cost & economics",
+      "group": "performance",
+      "applies_to": [
+        "*"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "cost"
+      ],
+      "templates": [
+        {
+          "text": "Can this {THING} reduce {COSTAXIS}?",
+          "weight": 1.1
+        },
+        {
+          "text": "What is the {unit cost|cost driver|hidden cost} of running this {THING} at scale?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} paying for {compute|storage|bandwidth} it doesn't need?",
+          "weight": 1.0
+        },
+        {
+          "text": "Would a different design make this {THING} an order of magnitude cheaper?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "sustainability",
+      "title": "Energy & sustainability",
+      "group": "performance",
+      "applies_to": [
+        "function",
+        "method",
+        "api_route",
+        "service",
+        "component",
+        "pipeline"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "sustainability",
+        "cost"
+      ],
+      "templates": [
+        {
+          "text": "What is the {energy|carbon} cost of this {THING}, and is it proportionate?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could this {THING} do the same work with materially less {compute|power|cooling}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} {waste cycles|poll when it could push|run when idle} needlessly?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

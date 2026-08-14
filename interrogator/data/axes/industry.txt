@@ -1,0 +1,24 @@
+banking
+high-frequency trading
+insurance
+healthcare
+pharma
+defense
+aerospace
+automotive
+telecom
+energy
+oil and gas
+e-commerce
+retail
+logistics
+gaming
+ad-tech
+biotech
+robotics
+manufacturing
+government
+education
+media streaming
+cybersecurity
+scientific computing

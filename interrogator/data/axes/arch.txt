@@ -1,0 +1,18 @@
+monolith
+modular monolith
+microservice
+event-driven
+actor-based
+serverless
+distributed
+service-oriented
+hexagonal
+CQRS
+event-sourced
+pipes-and-filters
+data-mesh
+cell-based
+peer-to-peer
+edge-first
+message-queue-centric
+lambda architecture

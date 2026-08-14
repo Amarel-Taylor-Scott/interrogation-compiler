@@ -1,0 +1,12 @@
+unit
+integration
+property-based
+fuzz
+chaos
+regression
+load
+contract
+mutation
+snapshot
+end-to-end
+metamorphic

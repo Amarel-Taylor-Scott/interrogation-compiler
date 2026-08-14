@@ -1,0 +1,10 @@
+REST
+GraphQL
+gRPC
+tRPC
+JSON-RPC
+WebSocket streaming
+Server-Sent Events
+an async message queue
+a CLI
+webhooks

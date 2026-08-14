@@ -1,0 +1,98 @@
+{
+  "dimensions": [
+    {
+      "key": "dependency",
+      "title": "Dependencies",
+      "group": "platform",
+      "applies_to": [
+        "dependency",
+        "import"
+      ],
+      "weight": 1.1,
+      "tags": [
+        "deps",
+        "supply-chain"
+      ],
+      "templates": [
+        {
+          "text": "Can this {THING} be {removed|replaced with a stdlib feature|vendored|rewritten in-house|upgraded}?",
+          "weight": 1.2
+        },
+        {
+          "text": "Is this {THING} {abandoned|unmaintained|outdated|known-vulnerable}?",
+          "weight": 1.0
+        },
+        {
+          "text": "What is the {transitive footprint|attack surface|license obligation} this {THING} pulls in?",
+          "weight": 1.0
+        },
+        {
+          "text": "Do we use enough of this {THING} to justify the dependency?",
+          "weight": 1.0
+        },
+        {
+          "text": "What breaks if this {THING} disappears tomorrow?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "build_ci",
+      "title": "Build & CI",
+      "group": "platform",
+      "applies_to": [
+        "file",
+        "module",
+        "config",
+        "package"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "ci",
+        "build"
+      ],
+      "templates": [
+        {
+          "text": "Is this {THING} {reproducible|hermetic|cacheable} in CI?",
+          "weight": 1.0
+        },
+        {
+          "text": "Does this {THING} make the build {slower|flakier|harder to reason about} than necessary?",
+          "weight": 1.0
+        },
+        {
+          "text": "Could this {THING} be {linted|type-checked|validated} automatically before merge?",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "key": "config_mgmt",
+      "title": "Configuration",
+      "group": "platform",
+      "applies_to": [
+        "config",
+        "config_key",
+        "env_var"
+      ],
+      "weight": 1.0,
+      "tags": [
+        "config"
+      ],
+      "templates": [
+        {
+          "text": "Should this {THING} be {configurable|a constant|derived|feature-flagged} instead?",
+          "weight": 1.0
+        },
+        {
+          "text": "What happens if this {THING} is {missing|malformed|set to an extreme value}?",
+          "weight": 1.0
+        },
+        {
+          "text": "Is this {THING} {validated at startup|documented|safe to change in production}?",
+          "weight": 1.0
+        }
+      ]
+    }
+  ]
+}

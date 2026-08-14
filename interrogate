@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Convenience wrapper: run the interrogation compiler from anywhere.
+#   ./interrogate space  ../some-project
+#   ./interrogate run    ../some-project -m glm -n 4 --budget 40
+exec python3 -m interrogator "$@"

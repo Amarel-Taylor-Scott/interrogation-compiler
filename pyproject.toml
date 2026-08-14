@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interrogation-compiler"
+version = "0.1.0"
+description = "Treat every code artifact as an object and compile a controlled stream of interrogation questions against it — optionally executed by an LLM engine (Kimi/GLM via Ollama Cloud)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Amarel Taylor Scott" }]
+keywords = ["code-analysis", "llm", "agents", "interrogation", "spintax", "ast"]
+dependencies = []  # core is stdlib-only; the engine reuses dev_loop/providers.py
+
+[project.scripts]
+interrogate = "interrogator.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["interrogator"]
+
+[tool.setuptools.package-data]
+interrogator = ["data/axes/*.txt", "data/dimensions/*.json"]

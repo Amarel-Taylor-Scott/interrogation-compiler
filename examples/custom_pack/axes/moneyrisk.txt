@@ -1,0 +1,10 @@
+# MONEYRISK axis — ways money handling goes wrong.
+# One value per line; '#' lines are ignored. Filename (UPPERCASED) = slot name.
+floating-point rounding error
+a double charge on retry
+a currency mismatch
+integer overflow on cents
+a missing idempotency key
+a race on a balance update
+a lost write under partial failure
+silent truncation of fractional cents

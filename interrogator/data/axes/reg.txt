@@ -1,0 +1,14 @@
+GDPR
+HIPAA
+PCI-DSS
+SOC 2
+SOX
+FedRAMP
+CCPA
+ISO 27001
+FERPA
+GLBA
+the EU AI Act
+ITAR
+NIST 800-53
+data residency requirements

@@ -1,0 +1,22 @@
+ubiquitous AI agents
+WebAssembly everywhere
+post-quantum crypto
+confidential computing
+homomorphic encryption
+CXL memory pooling
+RISC-V
+ARM-everywhere datacenters
+serverless GPUs
+edge inference
+5G/6G ubiquity
+spatial computing
+neuromorphic chips
+DNA storage
+photonic interconnects
+zero-knowledge proofs
+decentralized identity
+ambient computing
+self-healing infrastructure
+AI-written code review
+formal-verification-by-default
+energy-aware scheduling
