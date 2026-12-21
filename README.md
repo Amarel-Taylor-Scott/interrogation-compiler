@@ -1,7 +1,7 @@
 # Interrogation Compiler
 
-> Treat **every artifact** in a codebase — every file, class, function, method,
-> string, constant, dependency, config key, DB field, route — as an **object**,
+> Treat **every artifact** in a codebase - every file, class, function, method,
+> string, constant, dependency, config key, DB field, route - as an **object**,
 > then *compile* a controlled stream of interrogation questions against each one.
 > Optionally execute those questions with an LLM **engine** (Kimi / GLM via
 > Ollama Cloud) to get structured findings.
@@ -19,12 +19,12 @@ question taxonomy ──┐     │
                          dedup, budget)           JSON verdicts)
 ```
 
-The point isn't "more questions" — it's a **grammar** that explodes
+The point isn't "more questions" - it's a **grammar** that explodes
 combinatorially. The built-in taxonomy is **46 dimensions / 175 templates**;
 bound to a real codebase's objects and filled from the context **axes**
 (industries, companies, languages, architectures, future-tech, scales,
 regulations, expert personas…) it yields **hundreds of thousands to billions**
-of distinct, object-specific interrogations — and you sample from that space
+of distinct, object-specific interrogations - and you sample from that space
 reproducibly instead of drowning in it.
 
 ## Why
@@ -50,23 +50,23 @@ python3 tests/test_spintax.py && python3 tests/test_compiler.py
 ## The five verbs
 
 ```bash
-# 1. SPACE — how big is the question space for THIS codebase?
+# 1. SPACE - how big is the question space for THIS codebase?
 ./interrogate space ../bq-entity-resolution
 
-# 2. EXTRACT — the object graph (counts by kind, or full JSONL)
+# 2. EXTRACT - the object graph (counts by kind, or full JSONL)
 ./interrogate extract ../bq-entity-resolution --json objects.jsonl
 
-# 3. COMPILE — generate interrogations, no engine, fully offline & reproducible
+# 3. COMPILE - generate interrogations, no engine, fully offline & reproducible
 ./interrogate compile ../bq-entity-resolution -n 8 --seed 0 -o corpus.jsonl
 ./interrogate compile ../some.py --dims security correctness data   # focus
 ./interrogate compile ../some.py --tags core security               # by tag
 
-# 4. RUN — compile + execute via the engine, write findings + a ranked report
+# 4. RUN - compile + execute via the engine, write findings + a ranked report
 ./interrogate run ../some.py -m kimi -n 4 --budget 40 --threads 4
 ./interrogate run ../some.py -m glm  --dims security --budget 20 -v
 ./interrogate run ../some.py -m kimi --kinds function method class --budget 30  # meaty objects only
 
-# 5. IDEATE — let the engine invent NEW dimensions in the taxonomy's own schema
+# 5. IDEATE - let the engine invent NEW dimensions in the taxonomy's own schema
 ./interrogate ideate -n 6 --focus "data pipelines and streaming" -o new_dims.json
 ```
 
@@ -94,14 +94,14 @@ Each **dimension** is one angle of scrutiny carrying spintax **templates**:
 | **language / paradigm / ai_native** | rewrite in {LANG}, replace with {AITOOL} |
 | **elimination / mutation / extreme / redesign** | delete it, {MUTATION}, at {SCALE} |
 | **meta / philosophical / constraints** | question the questions, hidden assumptions |
-| …and more — naming, docs, observability, i18n/a11y, dx/ux, ethics, config | |
+| …and more - naming, docs, observability, i18n/a11y, dx/ux, ethics, config | |
 
 Spintax syntax in a template:
 
-* `{a|b|c}` — alternatives (sampled or enumerated), nestable.
-* `{THING}` — the object's kind, filled by the compiler ("this `{THING}`" →
+* `{a|b|c}` - alternatives (sampled or enumerated), nestable.
+* `{THING}` - the object's kind, filled by the compiler ("this `{THING}`" →
   "this function" / "this database field").
-* `{INDUSTRY}` `{COMPANY}` `{LANG}` `{ARCH}` `{FUTURE}` `{SCALE}` `{SECRISK}` … —
+* `{INDUSTRY}` `{COMPANY}` `{LANG}` `{ARCH}` `{FUTURE}` `{SCALE}` `{SECRISK}` … -
   ALL-CAPS slots filled from the context axes.
 
 A **dimension only fires on the object kinds it declares** (`data` questions hit
@@ -113,12 +113,12 @@ relevant.
 The naïve cartesian product is astronomical (≈10¹¹ as you noted). This compiler
 is a **planner**, not a bomb:
 
-- **applicability** — kind-filtered dimensions,
-- **weights** — high-signal dimensions/templates favoured when sampling,
-- **`--seed`** — reproducible sampling instead of enumeration,
-- **dedup** — normalized-question hashing per run,
-- **`--budget` / `-n`** — hard caps on total / per-object,
-- **`--dims` / `--tags`** — slice to what you care about.
+- **applicability** - kind-filtered dimensions,
+- **weights** - high-signal dimensions/templates favoured when sampling,
+- **`--seed`** - reproducible sampling instead of enumeration,
+- **dedup** - normalized-question hashing per run,
+- **`--budget` / `-n`** - hard caps on total / per-object,
+- **`--dims` / `--tags`** - slice to what you care about.
 
 `./interrogate space <path>` prints the real theoretical size for your code, so
 you always know what you're sampling from.
@@ -141,13 +141,13 @@ report ranks by severity. Point the engine elsewhere with
 
 > Tip: engine execution is most valuable on **substantial objects** (functions,
 > classes, modules, routes) where there's enough to reason about. The compiled
-> question **corpus** is itself the primary artifact — you can feed it to any
+> question **corpus** is itself the primary artifact - you can feed it to any
 > tool, not just this engine.
 
 ## Separation: the questions are data
 
 The taxonomy is **content, kept out of the code**. It lives under
-`interrogator/data/` — axes as plain-text lists, dimensions as themed JSON:
+`interrogator/data/` - axes as plain-text lists, dimensions as themed JSON:
 
 ```
 interrogator/data/
@@ -156,7 +156,7 @@ interrogator/data/
 ```
 
 `taxonomy.py` is just a loader. You grow the bank by adding **data packs** that
-overlay the built-ins — never by editing core:
+overlay the built-ins - never by editing core:
 
 ```bash
 ./interrogate compile ../app --data-dir my_pack            # built-ins + my_pack
@@ -170,17 +170,17 @@ See [`examples/custom_pack/`](examples/custom_pack) for a worked fintech pack an
 
 ## Extend it
 
-- **Add a pack** — drop `dimensions/*.json` + `axes/*.txt` in a dir, point
+- **Add a pack** - drop `dimensions/*.json` + `axes/*.txt` in a dir, point
   `--data-dir` at it. ([authoring guide](docs/authoring-questions.md))
-- **With the engine** — `./interrogate ideate -o pack/dimensions/x.json`
+- **With the engine** - `./interrogate ideate -o pack/dimensions/x.json`
   drafts new dimensions in the exact schema; review and keep.
-- **New object sources** — add an extractor in `interrogator/objects.py`
+- **New object sources** - add an extractor in `interrogator/objects.py`
   (there's an optional `codemap` bridge already).
 
 ## Examples
 
 Runnable, deterministic demos over a toy target are in
-[`examples/`](examples) — offline compile, custom-pack overlay, and a live engine
+[`examples/`](examples) - offline compile, custom-pack overlay, and a live engine
 run, plus committed [sample outputs](examples/sample_outputs). Start there:
 
 ```bash
@@ -219,5 +219,16 @@ examples/       # runnable demos + custom_pack + sample_outputs
 docs/           # authoring-questions.md
 tests/          # spintax + compiler + loader (offline, no engine)
 ```
+
+See [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md) for combinatorial question-grammar and static-analysis references and clean-room implementation notes.
+
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
+
+`interrogation-compiler` powers the **Interrogatory** silo in the **CodeGraph + DocGraph + Interrogatory -> `org-brain-generator` `v0.8.0` Multi-Silo Org Brain pipeline**, compiling artifact-bound multi-probe interrogatories whose downstream findings calibrate onto continuous `0-100%` (`0-100`) Analog Confidence, Signal Strength, and Contention scales with **`70%` (`70/100`) Default Usable Confidence** (retaining sub-`70%` exploratory signals in the analog manifold with their exact `0-100` score).
+
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) - MIT pure-stdlib `v0.8.0` Multi-Silo Analog `0-100` Epistemic Org Brain generator (`37+` CLI subcommands, Obsidian vault sync, STDIO + HTTP `/mcp/v1` MCP server).
+- [Interactive Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/) - Browser-based continuous `0-100%` Analog Confidence, Signal Strength, and Contention playgrounds.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader) - Calibrate organizational context signals across continuous `0-100` epistemic levels (`70%` Default Usable Confidence).
+- [Teleion Labs Hosted Plans & Pricing](https://teleionlabs.com/pricing) - Managed Analog Org Brain Context Vault tiers.
 
 MIT licensed.

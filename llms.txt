@@ -1,0 +1,22 @@
+# Interrogation Compiler
+
+> Pure-stdlib combinatorial question compiler (`interrogator` / `interrogate`) that extracts typed codebase artifacts and compiles seed-reproducible streams of scrutiny questions across a 46-dimension / 175-template spintax grammar and 16 context axes for the Multi-Silo Analog 0-100 Org Brain pipeline.
+
+## Core Documentation & Modules
+
+- [README.md](README.md): Architecture, 5 CLI verbs (`space`, `extract`, `compile`, `run`, `ideate`), 46-dimension taxonomy overview, data-pack overlay guide, and Python API.
+- [SKILL.md](SKILL.md): Agent skill quickstart, CodeGraph + DocGraph + Interrogatory -> `org-brain-generator` `v0.8.0` Multi-Silo integration (`70%` / `70/100` Default Usable Confidence), and guardrails.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Foundational context-free template grammar, combinatorial factor testing, and AST extraction references.
+- [LICENSE](LICENSE): MIT License.
+- [docs/authoring-questions.md](docs/authoring-questions.md): Declarative JSON dimension and plain-text axis authoring specification.
+- [interrogator/spintax.py](interrogator/spintax.py): Nested `{a|b|c}` and `{SLOT}` combinatorial counting, sampling, and enumeration.
+- [interrogator/objects.py](interrogator/objects.py): Python `ast` and generic codebase artifact extractor.
+- [interrogator/compiler.py](interrogator/compiler.py): Applicability-filtered, weighted, deduplicated, seed-deterministic interrogation planner.
+- [interrogator/cli.py](interrogator/cli.py): Command-line interface (`interrogate`).
+
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
+
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): MIT pure-stdlib composable `v0.8.0` Multi-Silo Analog `0-100` Epistemic Org Brain generator fusing CodeGraph + DocGraph + Interrogatory signals (`70%` Default Usable Confidence) with `37+` CLI subcommands, Obsidian vault sync, and STDIO + HTTP `/mcp/v1` MCP server.
+- [Interactive Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Browser-based continuous `0-100%` Analog Confidence, Signal Strength, and Contention playgrounds.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader): Calibrate organizational documents and repository signals across continuous `0-100` epistemic scales with `70/100` (`70%`) Default Usable Confidence.
+- [Teleion Labs Hosted Plans & Pricing](https://teleionlabs.com/pricing): Managed Analog Org Brain Context Vault tiers weighted by Indexed Context Signals (`0-100` Confidence & Strength).
